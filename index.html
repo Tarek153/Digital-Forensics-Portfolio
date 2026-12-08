@@ -16,7 +16,7 @@
     <a class="brand" href="#home"><span class="brand-mark">DF</span><span>DIGITAL FORENSICS<small>ACADEMIC PORTFOLIO</small></span></a>
     <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav class="nav" id="nav">
-      <a href="#about">About me</a><a href="#overview">Overview</a><a href="#labs">Lab studies</a><a href="#report">Egypt report</a><a href="#principles">Core principles</a>
+      <a href="#about">About me</a><a href="#overview">Overview</a><a href="#labs">Lab studies</a><a href="#report">Egypt report</a><a href="#case-studies">Case studies</a><a href="#principles">Core principles</a>
     </nav>
     <a class="top-cta" href="#downloads">View submissions <span>↗</span></a>
   </header>
@@ -198,6 +198,81 @@
       </article>
     </section>
 
+
+    <section class="section labs-section" id="case-studies">
+      <div class="section-kicker">05 / ADVANCED FORENSIC CASE STUDIES</div>
+      <div class="section-heading">
+        <h2>From file-system artifacts<br><em>to incident reconstruction.</em></h2>
+        <p>Two extended studies: a practical NTFS examination using Autopsy and an open-source reconstruction of a reported digital billboard cybersecurity incident in Giza.</p>
+      </div>
+
+      <article class="lab-panel reveal" id="autopsy-study">
+        <div class="lab-side"><div class="lab-index">CASE / 01</div><div class="lab-symbol">⌕</div><div class="lab-side-bottom"><span>01</span><span>DISK FORENSICS</span></div></div>
+        <div class="lab-content">
+          <div class="lab-meta"><span class="tag">PRACTICAL LAB</span><span class="muted">AUTOPSY 4.23.1 · NTFS · EFS</span></div>
+          <h3>Disk and file-system<br>forensics with Autopsy</h3>
+          <p class="lab-summary">An examination of the educational ntfs1-gen2.E01 image, focusing on NTFS structures, encrypted and compressed files, metadata, file-system run information, keyword searching, timelines and integrity checks.</p>
+          <div class="topic-row"><span>Autopsy 4.23.1</span><span>NTFS / MFT</span><span>EFS</span><span>Compression</span><span>SHA-256</span><span>Timeline</span></div>
+          <div class="study-block">
+            <h4><span>01</span> Investigation scope</h4>
+            <ul>
+              <li>Loaded the ntfs1-gen2.E01 educational forensic image as a data source in Autopsy.</li>
+              <li>Reviewed the RAW, Compressed and Encrypted directories and compared the corresponding logfile1.txt copies.</li>
+              <li>Inspected file metadata, NTFS attributes, EFS indicators, data runs and hash information where available.</li>
+              <li>Reviewed keyword-search results, timeline events, deleted-file entries and PhotoRec carving output.</li>
+            </ul>
+          </div>
+          <div class="study-block">
+            <h4><span>02</span> Technical observations</h4>
+            <div class="concept-grid">
+              <div><b>NTFS file-system review</b><p>Examined the image's directory structure and metadata, including the role of the Master File Table (MFT) in describing files and their attributes.</p></div>
+              <div><b>EFS and encrypted content</b><p>Reviewed EFS-related indicators, including the Encrypted flag and $EFS stream, and examined the supplied EFS key files. The report distinguishes visible ciphertext and metadata from successful decryption.</p></div>
+              <div><b>Compressed and RAW copies</b><p>Compared the three logfile1.txt copies, their metadata and hashes, while documenting the available run-list information and its display limitations.</p></div>
+              <div><b>Integrity and recovery checks</b><p>Autopsy's Data Source Integrity module reported that the image integrity was verified. Deleted Files and PhotoRec Carver returned no deleted entries and zero carved files; no successful recovery is claimed.</p></div>
+            </div>
+          </div>
+          <div class="lab-takeaway"><span>REPORTING LIMITATIONS</span><p>A separate SHA-256 value for the E01 file and a trusted-reference comparison were not recorded. Independent peer validation and some remaining timeline review were also outstanding in the submitted report. These are stated as limitations rather than presented as completed results.</p></div>
+        </div>
+      </article>
+
+      <article class="lab-panel reveal" id="axis-study">
+        <div class="lab-side side-violet"><div class="lab-index">CASE / 02</div><div class="lab-symbol">⌁</div><div class="lab-side-bottom"><span>02</span><span>INCIDENT RESPONSE</span></div></div>
+        <div class="lab-content">
+          <div class="lab-meta"><span class="tag tag-violet">OPEN-SOURCE CASE STUDY</span><span class="muted">GIZA, EGYPT · 26 JULY AXIS</span></div>
+          <h3>The 26 July Axis<br>digital billboard incident</h3>
+          <p class="lab-summary">A digital-forensics case study examining public reporting about unauthorized content displayed on a digital advertising screen. It applies an evidence-led incident-response approach and identifies the records required to test competing explanations.</p>
+          <div class="topic-row"><span>Incident reconstruction</span><span>Access logs</span><span>CMS / API</span><span>Evidence preservation</span><span>Chain of custody</span></div>
+          <div class="study-block">
+            <h4><span>01</span> Case-study approach</h4>
+            <ul>
+              <li>Separate publicly reported facts from technical hypotheses and unverified claims.</li>
+              <li>Map a generic digital-signage workflow, including content-management systems, operator accounts, APIs, cloud services and display endpoints.</li>
+              <li>Consider alternative hypotheses such as compromised credentials, exposed management interfaces, vulnerable software or misuse of an authorized account.</li>
+              <li>Identify the logs, media, access records and provider-side evidence needed to determine what happened.</li>
+            </ul>
+          </div>
+          <div class="study-block">
+            <h4><span>02</span> Forensic evidence plan</h4>
+            <div class="concept-grid">
+              <div><b>Preservation and acquisition</b><p>Preserve relevant CMS, identity-provider, API, network, cloud and endpoint logs; document custodians, collection methods, timestamps and retention windows.</p></div>
+              <div><b>Integrity and custody</b><p>Record evidence identifiers, acquisition details, SHA-256 values, storage and transfer history, and any deviations from the collection procedure.</p></div>
+              <div><b>Timeline correlation</b><p>Normalize timestamps while retaining original values, then correlate authentication, account changes, playlist edits, content uploads and display activity.</p></div>
+              <div><b>Attribution limits</b><p>An IP address, successful login or online claim does not independently identify a person. Findings require corroboration across independent evidence sources.</p></div>
+            </div>
+          </div>
+          <div class="lab-takeaway takeaway-violet"><span>ACADEMIC SCOPE</span><p>This is an open-source reconstruction and proposed forensic examination, not a direct examination of the advertising provider's servers or devices. The actual initial-access method and responsible actor are not asserted as established facts.</p></div>
+        </div>
+      </article>
+
+      <div class="scope-note">
+        <span class="scope-icon">PDF</span>
+        <div><strong>Complete combined forensic report</strong>
+          <p>The full submission brings together the Autopsy laboratory and the 26 July Axis case study, including methodology, observations, limitations, evidence-preservation guidance and references.</p>
+          <a class="text-link" href="Tarek_Mohamed_Digital_Forensics_Combined_Report.pdf" target="_blank" rel="noopener">Open / download the complete PDF ↗</a>
+        </div>
+      </div>
+    </section>
+
     <section class="section principles-section" id="principles">
       <div class="section-kicker">03 / FORENSIC PRINCIPLES</div>
       <div class="section-heading"><h2>Protect the evidence.<br><em>Protect the conclusion.</em></h2><p>The three labs repeatedly return to a small set of principles that support trustworthy digital investigations.</p></div>
@@ -231,7 +306,7 @@
     </section>
 
     <section class="section downloads-section" id="downloads">
-      <div class="section-kicker">05 / SOURCE DOCUMENTS</div>
+      <div class="section-kicker">06 / SOURCE DOCUMENTS</div>
       <div class="section-heading"><h2>Original submissions,<br><em>kept accessible.</em></h2><p>Use these links to review the submitted PDFs alongside the expanded study notes on this site.</p></div>
       <div class="download-grid">
         <a class="download-card" href="assignment-01-lab-2.pdf" target="_blank" rel="noopener"><span class="file-mark">PDF</span><div><b>Assignment 01 — Lab 2</b><small>OSForensics · FTK Imager · ProDiscover</small></div><span class="download-arrow">↗</span></a>
